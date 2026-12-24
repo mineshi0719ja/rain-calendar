@@ -70,9 +70,9 @@ def main():
     draw.text((40, 22), "MHF Rain 狩煉道 ＆ 無双素材ローテーション (直近8週間)", fill="#f8fafc", font=font_title)
     draw.text((880, 28), f"最終更新: {now.strftime('%Y/%m/%d')}", fill="#94a3b8", font=font_sub)
 
-    start_y = 75
+    start_y = 68
     row_h = 62
-    gap = 6
+    gap = 5
 
     for idx, (s_date, e_date, (label, badge_color, row_bg), musou_num, is_current) in enumerate(weeks):
         y1 = start_y + idx * (row_h + gap)
@@ -103,6 +103,7 @@ def main():
         draw.rounded_rectangle([835, y1 + 11, 1140, y2 - 11], radius=6, fill=musou_bg)
         draw.text((890, y1 + 16), f"無双素材ローテ {musou_num}", fill="#ffffff", font=font_row)
 
+    draw.text((40, 608), "※無双素材ローテーションは運営による手動切り替えのため、更新忘れ等で実際のショップとずれる場合があります。", fill="#94a3b8", font=load_font(13))
     img.save("calendar.png")
 
     # index.html の生成（OGPタグ更新）
